@@ -36,7 +36,7 @@ export default defineConfig([
   importPlugin.flatConfigs.typescript,
   react.configs.flat.recommended,
   react.configs.flat['jsx-runtime'],
-  reactHooks.configs['recommended-latest'],
+  reactHooks.configs.flat['recommended-latest'],
   {
     languageOptions: {
       ecmaVersion: 2020,
@@ -88,13 +88,17 @@ export default defineConfig([
             '^@services/',
             '^@utils/',
           ],
-          customGroups: {
-            value: {
-              'base-components': ['/*/*/[!-]*/*.*'],
-              'compound-components': ['/*/*/*-*/*.*'],
+          customGroups: [
+            {
+              groupName: 'base-components',
+              elementNamePattern: ['/*/*/[!-]*/*.*'],
             },
-          },
-          newlinesBetween: 'always',
+            {
+              groupName: 'compound-components',
+              elementNamePattern: ['/*/*/*-*/*.*'],
+            },
+          ],
+          newlinesBetween: 1,
         },
       ],
       'react/jsx-uses-react': 'off',
@@ -141,7 +145,6 @@ export default defineConfig([
       parser: tseslint.parser,
       parserOptions: {
         ecmaFeatures: { jsx: true },
-        project: './tsconfig.json',
         projectService: true,
         tsconfigRootDir: import.meta.dirname,
         warnOnUnsupportedTypeScriptVersion: false,
