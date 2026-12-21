@@ -1,12 +1,13 @@
 import { Counter, CurrencyIcon } from '@krgaa/react-developer-burger-ui-components';
+import { memo } from 'react';
 
 import styles from './ingredient-card.module.css';
 
-export const IngredientCard = ({ ingredient, count = 0 }) => {
+const Card = ({ ingredient, count = 0, onClick }) => {
   const { name, price, image } = ingredient;
 
   return (
-    <li className={styles.card}>
+    <li className={styles.card} onClick={() => onClick(ingredient)}>
       {/* Counter positions itself in the top right corner of the nearest positioned parent */}
       {count > 0 && <Counter count={count} />}
       <img className={`${styles.image} ml-4 mr-4`} src={image} alt={name} />
@@ -18,3 +19,6 @@ export const IngredientCard = ({ ingredient, count = 0 }) => {
     </li>
   );
 };
+
+// memo: the card is rendered again only when its props change
+export const IngredientCard = memo(Card);

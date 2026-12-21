@@ -1,7 +1,8 @@
 import { Tab } from '@krgaa/react-developer-burger-ui-components';
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 
 import { IngredientCard } from '@components/ingredient-card/ingredient-card';
+import { Modal } from '@components/modal/modal';
 
 import styles from './burger-ingredients.module.css';
 
@@ -14,6 +15,9 @@ const GROUPS = [
 
 export const BurgerIngredients = ({ ingredients }) => {
   const [activeTab, setActiveTab] = useState('bun');
+  // Stable reference: the modal keeps it in the dependencies of its Escape effect
+  const [selectedIngredient, setSelectedIngredient] = useState(null);
+
   // DOM nodes of the sections by ingredient type
   const sectionRefs = useRef({});
 
@@ -31,6 +35,9 @@ export const BurgerIngredients = ({ ingredients }) => {
     setActiveTab(type);
     sectionRefs.current[type]?.scrollIntoView({ behavior: 'smooth' });
   };
+
+  // Stable reference: the modal keeps it in the dependencies of its Escape effect
+  const handleModalClose = useCallback(() => setSelectedIngredient(null), []);
 
   return (
     <section className={styles.burger_ingredients}>
@@ -60,12 +67,21 @@ export const BurgerIngredients = ({ ingredients }) => {
             <h2 className="text text_type_main-medium mb-6">{title}</h2>
             <ul className={`${styles.list} pl-4`}>
               {items.map((item) => (
-                <IngredientCard key={item._id} ingredient={item} />
+                <IngredientCard
+                  key={item._id}
+                  ingredient={item}
+                  onClick={setSelectedIngredient}
+                />
               ))}
             </ul>
           </section>
         ))}
       </div>
+      {selectedIngredient && (
+        <Modal title="Детали ингредиента" onClose={handleModalClose}>
+          <p className="text text_type_main-default pb-15">{selectedIngredient.name}</p>
+        </Modal>
+      )}
     </section>
   );
 };

@@ -4,11 +4,15 @@ import {
   CurrencyIcon,
   DragIcon,
 } from '@krgaa/react-developer-burger-ui-components';
-import { useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+
+import { Modal } from '@components/modal/modal';
 
 import styles from './burger-constructor.module.css';
 
 export const BurgerConstructor = ({ ingredients }) => {
+  const [isOrderOpen, setIsOrderOpen] = useState(false);
+
   // No drag and drop yet: take the first bun and all the other ingredients
   const bun = useMemo(
     () => ingredients.find((item) => item.type === 'bun'),
@@ -26,6 +30,9 @@ export const BurgerConstructor = ({ ingredients }) => {
     [bun, fillings]
   );
 
+  const handleOrderOpen = () => setIsOrderOpen(true);
+  // Stable reference: the modal keeps it in the dependencies of its Escape effect
+  const handleOrderClose = useCallback(() => setIsOrderOpen(false), []);
   return (
     <section className={`${styles.burger_constructor} pl-4`}>
       {bun && (
@@ -65,10 +72,17 @@ export const BurgerConstructor = ({ ingredients }) => {
           <span className="mr-2">{total}</span>
           <CurrencyIcon type="primary" className={styles.total_icon} />
         </p>
-        <Button htmlType="button" type="primary" size="large">
+        <Button htmlType="button" type="primary" size="large" onClick={handleOrderOpen}>
           Оформить заказ
         </Button>
       </div>
+      {isOrderOpen && (
+        <Modal onClose={handleOrderClose}>
+          <p className="text text_type_main-default pb-15">
+            Здесь будет информация о заказе
+          </p>
+        </Modal>
+      )}
     </section>
   );
 };
