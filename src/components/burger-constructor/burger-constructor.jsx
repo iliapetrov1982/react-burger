@@ -7,6 +7,8 @@ import {
 import { useCallback, useMemo, useState } from 'react';
 
 import { Modal } from '@components/modal/modal';
+import { OrderDetails } from '@components/order-details/order-details';
+import { TEST_ORDER_NUMBER } from '@utils/constants';
 
 import styles from './burger-constructor.module.css';
 
@@ -78,9 +80,7 @@ export const BurgerConstructor = ({ ingredients }) => {
       </div>
       {isOrderOpen && (
         <Modal onClose={handleOrderClose}>
-          <p className="text text_type_main-default pb-15">
-            Здесь будет информация о заказе
-          </p>
+          <OrderDetails number={TEST_ORDER_NUMBER} />
         </Modal>
       )}
     </section>

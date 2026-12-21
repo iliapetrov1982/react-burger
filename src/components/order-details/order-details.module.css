@@ -1,0 +1,53 @@
+.details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.number {
+  text-shadow:
+    0 4px 32px rgb(51 51 255 / 50%),
+    0 0 8px rgb(51 51 255 / 25%),
+    0 0 16px rgb(51 51 255 / 25%);
+}
+
+.done {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 120px;
+  height: 120px;
+}
+
+/* Two outer shapes behind the check mark */
+
+.done::before,
+.done::after {
+  position: absolute;
+  inset: 10px;
+  background: radial-gradient(rgb(128 26 178 / 10%), rgb(76 76 255 / 20%));
+  border-radius: 40px;
+  content: '';
+}
+
+.done::before {
+  transform: rotate(20deg);
+}
+
+.done::after {
+  transform: rotate(-25deg);
+}
+
+/* The inner shape is the background of the icon itself */
+
+.done_icon {
+  position: relative;
+  z-index: 1;
+  box-sizing: content-box;
+  width: 48px;
+  height: 48px;
+  padding: 10px;
+  background: radial-gradient(rgb(128 26 178 / 10%), rgb(76 76 255 / 20%));
+  border-radius: 28px;
+}

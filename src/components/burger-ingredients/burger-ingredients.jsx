@@ -2,6 +2,7 @@ import { Tab } from '@krgaa/react-developer-burger-ui-components';
 import { useCallback, useMemo, useRef, useState } from 'react';
 
 import { IngredientCard } from '@components/ingredient-card/ingredient-card';
+import { IngredientDetails } from '@components/ingredient-details/ingredient-details';
 import { Modal } from '@components/modal/modal';
 
 import styles from './burger-ingredients.module.css';
@@ -79,7 +80,7 @@ export const BurgerIngredients = ({ ingredients }) => {
       </div>
       {selectedIngredient && (
         <Modal title="Детали ингредиента" onClose={handleModalClose}>
-          <p className="text text_type_main-default pb-15">{selectedIngredient.name}</p>
+          <IngredientDetails ingredient={selectedIngredient} />
         </Modal>
       )}
     </section>
