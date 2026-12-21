@@ -21,3 +21,7 @@
   margin: 0 auto;
   overflow: hidden;
 }
+
+.message {
+  text-align: center;
+}
