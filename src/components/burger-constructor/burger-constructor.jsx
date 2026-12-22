@@ -12,18 +12,8 @@ import { TEST_ORDER_NUMBER } from '@utils/constants';
 
 import styles from './burger-constructor.module.css';
 
-export const BurgerConstructor = ({ ingredients }) => {
+export const BurgerConstructor = ({ bun, fillings }) => {
   const [isOrderOpen, setIsOrderOpen] = useState(false);
-
-  // No drag and drop yet: take the first bun and all the other ingredients
-  const bun = useMemo(
-    () => ingredients.find((item) => item.type === 'bun'),
-    [ingredients]
-  );
-  const fillings = useMemo(
-    () => ingredients.filter((item) => item.type !== 'bun'),
-    [ingredients]
-  );
 
   // The bun is counted twice: top and bottom
   const total = useMemo(

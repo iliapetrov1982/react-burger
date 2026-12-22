@@ -14,9 +14,8 @@ const GROUPS = [
   { type: 'main', title: 'Начинки' },
 ];
 
-export const BurgerIngredients = ({ ingredients }) => {
+export const BurgerIngredients = ({ ingredients, counts }) => {
   const [activeTab, setActiveTab] = useState('bun');
-  // Stable reference: the modal keeps it in the dependencies of its Escape effect
   const [selectedIngredient, setSelectedIngredient] = useState(null);
 
   // DOM nodes of the sections by ingredient type
@@ -71,6 +70,7 @@ export const BurgerIngredients = ({ ingredients }) => {
                 <IngredientCard
                   key={item._id}
                   ingredient={item}
+                  count={counts[item._id]}
                   onClick={setSelectedIngredient}
                 />
               ))}

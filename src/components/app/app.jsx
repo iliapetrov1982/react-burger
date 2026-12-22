@@ -1,5 +1,5 @@
 import { Preloader } from '@krgaa/react-developer-burger-ui-components';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { AppHeader } from '@components/app-header/app-header';
 import { BurgerConstructor } from '@components/burger-constructor/burger-constructor';
@@ -20,6 +20,30 @@ export const App = () => {
       .catch(() => setHasError(true))
       .finally(() => setIsLoading(false));
   }, []);
+  // No drag and drop yet: the burger is the first bun and all the other ingredients
+  const bun = useMemo(
+    () => ingredients.find((item) => item.type === 'bun'),
+    [ingredients]
+  );
+  const fillings = useMemo(
+    () => ingredients.filter((item) => item.type !== 'bun'),
+    [ingredients]
+  );
+
+  // How many times each ingredient is used in the burger, by ingredient id
+  const counts = useMemo(() => {
+    const result = {};
+
+    if (bun) {
+      result[bun._id] = 2;
+    }
+
+    fillings.forEach((item) => {
+      result[item._id] = (result[item._id] ?? 0) + 1;
+    });
+
+    return result;
+  }, [bun, fillings]);
   return (
     <div className={styles.app}>
       <AppHeader />
@@ -35,8 +59,8 @@ export const App = () => {
             Соберите бургер
           </h1>
           <main className={`${styles.main} pl-5 pr-5`}>
-            <BurgerIngredients ingredients={ingredients} />
-            <BurgerConstructor ingredients={ingredients} />
+            <BurgerIngredients ingredients={ingredients} counts={counts} />
+            <BurgerConstructor bun={bun} fillings={fillings} />
           </main>
         </>
       )}
