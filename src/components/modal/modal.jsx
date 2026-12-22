@@ -28,7 +28,7 @@ export const Modal = ({ title, onClose, children }) => {
     <>
       <ModalOverlay onClose={onClose} />
       <div
-        className={`${styles.modal} pt-10 pr-10 pl-10`}
+        className={`${styles.modal} custom-scroll pt-10 pr-10 pl-10`}
         role="dialog"
         aria-modal="true"
       >
