@@ -6,7 +6,9 @@
   background-color: var(--background-alt);
 }
 
-.title {
+/* Two classes: must win over the library reset, which loads after this file in the build */
+
+.app .title {
   width: 100%;
   max-width: 1260px;
   margin-right: auto;
@@ -20,4 +22,8 @@
   height: 100%;
   margin: 0 auto;
   overflow: hidden;
+}
+
+.message {
+  text-align: center;
 }

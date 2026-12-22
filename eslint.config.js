@@ -16,7 +16,7 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Общие настройки для всех файлов
+// Common settings for all files
 export default defineConfig([
   {
     ignores: [
@@ -124,7 +124,7 @@ export default defineConfig([
       },
     },
   },
-  // Конфигурация для JavaScript файлов (.js, .jsx)
+  // Configuration for JavaScript files (.js, .jsx)
   {
     files: ['**/*.{js,jsx}'],
     rules: {
@@ -136,7 +136,7 @@ export default defineConfig([
       'unused-imports/no-unused-vars': 'error',
     },
   },
-  // Конфигурация для TypeScript файлов (.ts, .tsx)
+  // Configuration for TypeScript files (.ts, .tsx)
   {
     files: ['**/*.{ts,tsx}'],
     ...tseslint.configs.recommendedTypeCheckedOnly.rules,

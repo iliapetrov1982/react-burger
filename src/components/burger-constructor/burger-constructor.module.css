@@ -1,7 +1,45 @@
 .burger_constructor {
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
   width: 600px;
-  padding-bottom: 20px;
+  padding-bottom: 52px;
   color: var(--text-primary-color);
+}
+
+/* The library element grows inside a flex container, keep the buns at their own height */
+
+.burger_constructor .bun {
+  flex-grow: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+  overflow-y: auto;
+  list-style-type: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.total {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.total_price {
+  display: flex;
+  align-items: center;
+}
+
+.total_icon {
+  width: 36px;
+  height: 36px;
 }
