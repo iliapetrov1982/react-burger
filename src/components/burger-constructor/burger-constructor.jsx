@@ -4,16 +4,17 @@ import {
   CurrencyIcon,
   DragIcon,
 } from '@krgaa/react-developer-burger-ui-components';
-import { useCallback, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 
 import { Modal } from '@components/modal/modal';
 import { OrderDetails } from '@components/order-details/order-details';
+import { useModal } from '@hooks/use-modal';
 import { TEST_ORDER_NUMBER } from '@utils/constants';
 
 import styles from './burger-constructor.module.css';
 
 export const BurgerConstructor = ({ bun, fillings }) => {
-  const [isOrderOpen, setIsOrderOpen] = useState(false);
+  const { isModalOpen, openModal, closeModal } = useModal();
 
   // The bun is counted twice: top and bottom
   const total = useMemo(
@@ -22,9 +23,6 @@ export const BurgerConstructor = ({ bun, fillings }) => {
     [bun, fillings]
   );
 
-  const handleOrderOpen = () => setIsOrderOpen(true);
-  // Stable reference: the modal keeps it in the dependencies of its Escape effect
-  const handleOrderClose = useCallback(() => setIsOrderOpen(false), []);
   return (
     <section className={`${styles.burger_constructor} pl-4`}>
       {bun && (
@@ -64,12 +62,12 @@ export const BurgerConstructor = ({ bun, fillings }) => {
           <span className="mr-2">{total}</span>
           <CurrencyIcon type="primary" className={styles.total_icon} />
         </p>
-        <Button htmlType="button" type="primary" size="large" onClick={handleOrderOpen}>
+        <Button htmlType="button" type="primary" size="large" onClick={openModal}>
           Оформить заказ
         </Button>
       </div>
-      {isOrderOpen && (
-        <Modal onClose={handleOrderClose}>
+      {isModalOpen && (
+        <Modal onClose={closeModal}>
           <OrderDetails number={TEST_ORDER_NUMBER} />
         </Modal>
       )}

@@ -80,6 +80,8 @@ src/
     modal-overlay/        backdrop behind the modal
     ingredient-details/   content of the ingredient modal
     order-details/        content of the order modal
+  hooks/
+    use-modal.js          open/closed state of a modal window
   utils/
     api.js                request wrappers
     constants.js          API address and shared constants
